@@ -311,6 +311,10 @@ function BookAppointmentButton() {
 	)
 }
 
+// "Visit My Dog" quick text is turned off for now. The template and filter logic are kept so it
+// can be restored by flipping this flag back to true.
+const VISIT_MY_DOG_QT_ENABLED = false
+
 function MessageAdoptionsButton({
 	includeQTs,
 	onBringingDogMarked,
@@ -328,7 +332,7 @@ function MessageAdoptionsButton({
 	const quickTexts: QuickText[] = includeQTs
 		? createQuickTexts().filter((qt) => {
 				if (qt.value === AdopterInquiryTemplate.VISIT_MY_DOG) {
-					return pendingAdoptionStatus != null && pendingAdoptionStatus !== PendingAdoptionStatus.READY_TO_ROLL
+					return VISIT_MY_DOG_QT_ENABLED && pendingAdoptionStatus != null && pendingAdoptionStatus !== PendingAdoptionStatus.READY_TO_ROLL
 				}
 				if (qt.value === AdopterInquiryTemplate.PICK_UP_MY_DOG) {
 					return pendingAdoptionStatus === PendingAdoptionStatus.READY_TO_ROLL

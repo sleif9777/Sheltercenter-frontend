@@ -11,6 +11,13 @@ export interface IChangeLogEntry {
 // Add new entries at the top. Write them for shelter staff, not developers.
 export const CHANGE_LOG_ENTRIES: IChangeLogEntry[] = [
 	{
+		date: "2026-12-12",
+		details:
+			'Adopters with a pending adoption no longer see the "Visit My Dog" template when they message Adoptions. They can still write in about a visit themselves.',
+		title: '"Visit My Dog" message template turned off',
+		type: ChangeLogEntryType.FIX,
+	},
+	{
 		date: "2026-11-16",
 		details:
 			"The watchlist help now tells adopters we don't take deposits to hold a dog before an appointment. Adopters also see a warning above Available Dogs that Petfinder and Adopt-a-Pet may still list dogs adopted weeks ago, that this list is current, and that there may be new arrivals not listed yet while their photos and bio are in progress.",

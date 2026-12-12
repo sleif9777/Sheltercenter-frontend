@@ -21,10 +21,13 @@ describe("ChangeLogApp", () => {
 	})
 
 	it("lists every entry under its date, newest date first", () => {
-		// Newest entry's date, so adding entries on a new day doesn't break this test
-		const newestDate = CHANGE_LOG_ENTRIES.map((e) => e.date).sort()[CHANGE_LOG_ENTRIES.length - 1]
+		// Pin "today" to the oldest entry's date so no entry falls behind the Older Changes cutoff,
+		// however far apart the entries get
+		const dates = CHANGE_LOG_ENTRIES.map((e) => e.date).sort()
+		const oldestDate = dates[0]
+		const newestDate = dates[dates.length - 1]
 		vi.useFakeTimers({ toFake: ["Date"] })
-		vi.setSystemTime(new Date(`${newestDate}T16:00:00Z`))
+		vi.setSystemTime(new Date(`${oldestDate}T16:00:00Z`))
 		renderPage()
 		for (const entry of CHANGE_LOG_ENTRIES) {
 			expect(screen.getByText(entry.title)).toBeVisible()
