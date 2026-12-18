@@ -32,7 +32,7 @@ describe("SessionState", () => {
 		expect(useSessionState.getState().acknowledgements.watchlist).toBe(true)
 	})
 
-	it("expires sessions after 7 days, or 28 for dashboards", () => {
+	it("expires sessions after 7 days, or 90 for dashboards", () => {
 		vi.useFakeTimers()
 		vi.setSystemTime(new Date("2026-10-15T16:00:00Z"))
 		const { setUpSession, validateSession } = useSessionState.getState()
@@ -40,8 +40,8 @@ describe("SessionState", () => {
 		setUpSession(makeLogInResponse(SecurityLevel.ADMIN))
 		expect(useSessionState.getState().sessionExpires).toBe("2026-10-22T16:00:00.000Z")
 		setUpSession(makeLogInResponse(SecurityLevel.DASHBOARD))
-		// Same local time 28 days later; daylight saving ends in between, so UTC shifts an hour
-		expect(useSessionState.getState().sessionExpires).toBe("2026-11-12T17:00:00.000Z")
+		// Same local time 90 days later; daylight saving ends in between, so UTC shifts an hour
+		expect(useSessionState.getState().sessionExpires).toBe("2027-01-13T17:00:00.000Z")
 
 		setUpSession(makeLogInResponse(SecurityLevel.ADMIN))
 		expect(validateSession()).toBe(true)

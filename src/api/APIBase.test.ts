@@ -84,6 +84,15 @@ describe("APIBase", () => {
 		expect(useSessionState.getState().refreshToken).toBeUndefined()
 	})
 
+	it("keeps the session when the refresh request fails without a response", async () => {
+		vi.spyOn(axios, "get").mockRejectedValue(unauthorized())
+		vi.spyOn(axios, "post").mockRejectedValue(new Error("Network Error"))
+
+		await expect(new ThingsAPI().buildAndGetData("GetStuff")).rejects.toThrow("Network Error")
+		expect(useSessionState.getState().isAuthenticated).toBe(true)
+		expect(useSessionState.getState().refreshToken).toBe("refresh-1")
+	})
+
 	it("keeps a newer login if it happened while a refresh was failing", async () => {
 		vi.spyOn(axios, "get").mockRejectedValue(unauthorized())
 		vi.spyOn(axios, "post").mockImplementation(async () => {

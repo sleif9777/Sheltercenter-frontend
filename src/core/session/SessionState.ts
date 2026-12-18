@@ -318,6 +318,6 @@ useSessionState.subscribe((state) => {
 
 function getExpiration(security: SecurityLevel): string {
 	const dt = new DateTime()
-	dt.instant.add(security === SecurityLevel.DASHBOARD ? 28 : 7, "days")
+	dt.instant.add(security === SecurityLevel.DASHBOARD ? 90 : 7, "days")
 	return dt.instant.toISOString()
 }

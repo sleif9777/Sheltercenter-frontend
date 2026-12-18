@@ -20,15 +20,23 @@ export abstract class APIBase {
 		const refreshToken = session.refreshToken
 
 		if (refreshToken) {
+			let newToken: string | undefined
 			try {
 				const refreshResp = await axios.post(`${this.rootPath}/auth/token/refresh/`, {
 					refresh: refreshToken,
 				})
-				const newToken: string = refreshResp.data.access
+				newToken = refreshResp.data.access
+			} catch (err) {
+				// Only a rejected refresh token (400/401) means logged out. Network blips and
+				// server errors keep the session, so the unattended dashboard TV survives them.
+				const status = (err as { response?: { status?: number } }).response?.status
+				if (status !== 400 && status !== 401) {
+					return Promise.reject(err)
+				}
+			}
+			if (newToken) {
 				session.updateAccessToken(newToken)
 				return retry()
-			} catch {
-				// refresh also failed
 			}
 		}
 
